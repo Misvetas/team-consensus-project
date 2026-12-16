@@ -1453,9 +1453,39 @@
     render(true);
   }
 
+  /* ======================= тема ======================= */
+  const THEME_KEY = 'serialo.theme';
+  const themeBtn = document.getElementById('theme-btn');
+
+  function themeName() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function paintThemeButton() {
+    if (!themeBtn) return;
+    const dark = themeName() === 'dark';
+    themeBtn.setAttribute('aria-label', dark ? 'Светлая тема' : 'Тёмная тема');
+    themeBtn.setAttribute('aria-pressed', String(dark));
+  }
+
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (err) { /* приватный режим */ }
+    paintThemeButton();
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      setTheme(themeName() === 'dark' ? 'light' : 'dark');
+    });
+  }
+
   /* ======================= запуск ======================= */
 
   function init() {
+    paintThemeButton();
     if (!location.hash) history.replaceState(null, '', '#home');
     lastHash = location.hash || '#home';
 

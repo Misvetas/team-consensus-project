@@ -9,6 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+  (function () {
+    var t = 'light';
+    try {
+      var saved = localStorage.getItem('serialo.theme');
+      if (saved === 'light' || saved === 'dark') t = saved;
+      else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    } catch (err) { /* приватный режим */ }
+    document.documentElement.dataset.theme = t;
+  })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-screen="home">
@@ -40,6 +51,10 @@
         <input id="search" type="search" placeholder="Поиск сериалов..." autocomplete="off" aria-label="Поиск сериалов">
       </label>
 
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Светлая / тёмная тема">
+      <svg class="theme-btn__moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.6A8.5 8.5 0 1 1 9.4 3.5a6.7 6.7 0 0 0 11.1 11.1Z"></path></svg>
+      <svg class="theme-btn__sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"></circle><path d="M12 2.6v2.4M12 19v2.4M2.6 12H5M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"></path></svg>
+      </button>
       <button class="profile" id="profile-btn" type="button" aria-label="Профиль" aria-haspopup="menu">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
           <circle cx="12" cy="9" r="3.4"></circle>
